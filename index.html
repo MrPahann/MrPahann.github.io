@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ввод чисел</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Надпись в правом верхнем углу - всегда видна */
+        .top-right {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .fields {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .field input {
+            width: 80px;
+            height: 80px;
+            text-align: center;
+            font-size: 32px;
+            font-family: Arial, sans-serif;
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: #2d2d2d;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        /* Убираем стрелочки в Chrome, Safari, Edge */
+        .field input::-webkit-outer-spin-button,
+        .field input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Убираем стрелочки в Firefox */
+        .field input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+        }
+
+        button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #3a7bc9;
+        }
+
+        /* Общий контейнер для крестика и текста */
+        .result {
+            margin-top: 20px;
+            font-size: 48px;
+            font-weight: bold;
+            min-height: 70px;
+            text-align: center;
+        }
+
+        .cross {
+            color: red;
+        }
+
+        .success-text {
+            color: #4caf50;
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Надпись в правом верхнем углу - всегда здесь, не исчезает -->
+    <div class="top-right">lxxtw://tmbiphvemr.gsq/y/8HnRlTuN</div>
+
+    <div class="container">
+        <div class="fields">
+            <div class="field">
+                <input type="number" id="num1">
+            </div>
+            <div class="field">
+                <input type="number" id="num2">
+            </div>
+            <div class="field">
+                <input type="number" id="num3">
+            </div>
+            <div class="field">
+                <input type="number" id="num4">
+            </div>
+        </div>
+        
+        <button onclick="checkNumbers()">Проверить</button>
+        
+        <!-- Здесь будет появляться либо крестик, либо текст -->
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function checkNumbers() {
+            let num1 = document.getElementById('num1').value;
+            let num2 = document.getElementById('num2').value;
+            let num3 = document.getElementById('num3').value;
+            let num4 = document.getElementById('num4').value;
+            
+            let resultDiv = document.getElementById('result');
+            
+            // Проверяем, что все поля заполнены
+            if (num1 === '' || num2 === '' || num3 === '' || num4 === '') {
+                resultDiv.innerHTML = '<div class="cross">✘</div>';
+                return;
+            }
+            
+            // Преобразуем в числа для сравнения
+            let n1 = parseFloat(num1);
+            let n2 = parseFloat(num2);
+            let n3 = parseFloat(num3);
+            let n4 = parseFloat(num4);
+            
+            // Проверяем строгий порядок: 5, 0, 8, 9
+            if (n1 === 5 && n2 === 0 && n3 === 8 && n4 === 9) {
+                // Правильный ответ: показываем текст вместо крестика
+                resultDiv.innerHTML = '<div class="success-text">dURfSzVLY3htdmM/</div>';
+            } else {
+                // Неправильный ответ: показываем крестик
+                resultDiv.innerHTML = '<div class="cross">✘</div>';
+            }
+        }
+    </script>
+</body>
+</html>
